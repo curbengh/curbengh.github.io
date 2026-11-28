@@ -2,6 +2,7 @@
 title: Kerberos Certificate Spoofing
 layout: page
 date: 2025-07-27
+updated: 2026-11-29
 ---
 
 Description: Before the May 10, 2022 security update, certificate-based authentication would not account for a dollar sign ($) at the end of a machine name. This allowed related certificates to be emulated (spoofed) in various ways.
@@ -9,7 +10,7 @@ References: [1](https://support.microsoft.com/en-au/topic/kb5014754-certificate-
 SPL:
 
 ```spl
-index="windows" source="XmlWinEventLog:System" EventCode IN (39,41,40,48,41,49)
+index="windows" source="XmlWinEventLog:System" EventCode IN (39,40,41,48,49) NOT Name IN ("'Microsoft-Windows-Kernel-Power'", "Microsoft-Windows-Kernel-Power", "'Microsoft-Windows-Hyper-V-Hypervisor'", "Microsoft-Windows-Hyper-V-Hypervisor", "'ebdrv'", "ebdrv")
 | eval Time=strftime(_time, "%Y-%m-%d %H:%M:%S %z")
 | table Time, index, host, UserData_Xml
 ```
