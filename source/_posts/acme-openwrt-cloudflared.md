@@ -2,7 +2,7 @@
 title: Obtain HTTPS/TLS certificate in OpenWRT using acme.sh and cloudflared
 excerpt: Avoid opening inbound port
 date: 2026-11-13
-updated: 2026-11-21
+updated: 2026-12-02
 tags:
   - openwrt
   - cloudflare
@@ -101,7 +101,7 @@ Ensure "/etc/custom-scripts/acme-wrapper.sh" is executable. It can be in any pre
 Register for an API key from Lets Encrypt.
 
 ```
-/etc/custom-scripts/acme-wrapper.sh --register-account --email le.vacate601@passmail.net --server letsencrypt --ca-bundle /etc/ssl/certs/ca-certificates.crt --auto-upgrade 0
+/etc/custom-scripts/acme-wrapper.sh --register-account --email example@example.com --server letsencrypt --ca-bundle /etc/ssl/certs/ca-certificates.crt --auto-upgrade 0
 ```
 
 API key is stored in "/etc/acme/ca/acme-v02.api.letsencrypt.org/directory/".
