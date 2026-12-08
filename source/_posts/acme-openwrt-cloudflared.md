@@ -2,7 +2,7 @@
 title: Obtain HTTPS/TLS certificate in OpenWRT using acme.sh and cloudflared
 excerpt: Avoid opening inbound port
 date: 2026-11-13
-updated: 2026-12-02
+updated: 2026-12-08
 tags:
   - openwrt
   - cloudflare
@@ -123,7 +123,7 @@ LOG_LEVEL=1
 Issue a certificate. In this example, the certificate is used for LuCI web, hence the renew hook to reload uhttpd.
 
 ```
-/etc/custom-scripts/acme-wrapper.sh --issue --standalone --httpport 8080 --local-address 127.0.0.80 --listen-v4 --domain custom.example.com --pre-hook "/etc/init.d/cloudflared start" --post-hook "/etc/init.d/cloudflared stop" --renew-hook "/etc/init.d/uhttpd reload"
+/etc/custom-scripts/acme-wrapper.sh --issue --standalone --httpport 8080 --local-address 127.0.0.80 --listen-v4 --domain custom.example.com --pre-hook "/etc/init.d/cloudflared start" --post-hook "/etc/init.d/cloudflared stop" --renew-hook "/etc/init.d/uhttpd reload" --always-force-new-domain-key --keylength ec-384
 ```
 
 The [hooks](https://github.com/acmesh-official/acme.sh/wiki/Using-pre-hook-post-hook-renew-hook-reloadcmd) are stored in "/etc/ssl/acme/custom.example.com_ecc/custom.example.com.conf" encoded in base64. They are automatically executed during renewal, so we don't have to specify them in the [cron job](#cron-job-to-auto-renew). This also means the cloudflared service doesn't need to be enabled to run at boot and stay up; with hooks, cloudflared will only run during renewal, so the tunnel is only up during a short period of renewal.
@@ -180,6 +180,10 @@ Frequent downtime of ZeroSSL's ACME service wasn't helping either.
 ![zerossl status](20261113/zerossl-status.png)
 
 It's probably why Caddy still [defaults to](https://caddyserver.com/docs/caddyfile/directives/tls#acme) Lets Encrypt ACME despite being sponsored by ZeroSSL. Caddy does offer [ZeroSSL option](https://caddyserver.com/docs/caddyfile/directives/tls#zerossl) to obtain a certificate, but it is through their proprietary API with much better uptime.
+
+### Switching from ZeroSSL to Lets Encrypt
+
+If you have existing certificate issued by ZeroSSL and would like to switch to Lets Encrypt, [request](#request-for-a-certificate) a new certificate (`--issue`) instead of renewing (`--renew`). After switching, renew (`--cron` or `--renew`) as usual.
 
 ## DNS-PERSIST-01
 
