@@ -554,6 +554,8 @@ pre {
   padding-left: 1em;
   max-width: -moz-max-content;
   max-width: max-content;
+  /* wrap text within .article width */
+  white-space: pre-wrap;
 }
 
 mark {

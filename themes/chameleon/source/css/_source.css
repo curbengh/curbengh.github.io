@@ -239,6 +239,8 @@ pre {
   border-left: 0.1em solid var(--link-underline);
   padding-left: 1em;
   max-width: max-content;
+  /* wrap text within .article width */
+  white-space: pre-wrap;
 }
 
 mark {
