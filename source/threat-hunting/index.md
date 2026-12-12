@@ -2,7 +2,7 @@
 title: Splunk Threat Hunting
 layout: page
 date: 2025-01-15
-updated: 2026-07-04
+updated: 2026-12-12
 ---
 
 - [Generate ad_users.csv](ldap-ad-users)
@@ -104,7 +104,7 @@ updated: 2026-07-04
 - [Rundll32 Dumping LSASS Memory](rundll32-dumping-lsass-memory)
 - [SIDHistory compromise](sidhistory-compromise)
 - [SQL credential extraction](sql-credential-extraction)
-- [SQL Server spawning Cmd.exe](sql-server-spawning-cmd-exe)
+- [SQL Server spawning cmd/powershell](sql-server-spawning-cmd-powershell)
 - [Suspicious command involving Public folder](suspicious-command-public-folder)
 - [Splunk Events Deletion](splunk-events-deletion)
 - [SafeDllSearchMode is modified](safedllsearchmode-is-modified)
