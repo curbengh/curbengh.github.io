@@ -9,7 +9,7 @@
     "build": "sh build.sh",
     "snyk": "snyk auth $SNYK_TOKEN && snyk-protect && snyk test && snyk monitor",
     "renovate": "renovate --platform 'gitlab' --autodiscover false --onboarding false --update-lock-files false --labels 'renovate' --require-config='ignored' \"$CI_PROJECT_PATH\"",
-    "deploy-cf-images": "npx wrangler deploy"
+    "deploy-cf-images": "npx cf deploy"
   },
   "dependencies": {
     "hexo": "^8.1.2",
@@ -22,7 +22,8 @@
     "hexo-yam": "curbengh/hexo-yam"
   },
   "devDependencies": {
-    "hexo-server": "hexojs/hexo-server"
+    "hexo-server": "hexojs/hexo-server",
+    "wrangler": "4.173.1"
   },
   "allowScripts": {
     "hexo-util@3.3.0": true,

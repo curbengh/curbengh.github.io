@@ -7,6 +7,13 @@ package-lock.json
 public/
 .deploy*/
 bun.lock*
-.wrangler/
 site/
 microblog/
+
+# cf cli
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
+.cloudflare/
+.wrangler/
