@@ -58,6 +58,7 @@ updated: 2026-12-12
 - [Gootloader IOC](gootloader-ioc)
 - [Group Policy Object change](gpo-change)
 - [Headless Browser](headless-browser)
+- [IIS Server spawning cmd/powershell](iis-server-spawning-cmd-powershell)
 - [Impacket detection](impacket-detection)
 - [InnoDownloadPlugin user-agent observed](innodownloadplugin-user-agent-observed)
 - [Kerberos Certificate Spoofing](kerberos-certificate-spoofing)
