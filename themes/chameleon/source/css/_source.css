@@ -521,11 +521,11 @@ td {
  * https://github.com/highlightjs/highlight.js/blob/master/src/styles/vs2015.css
  */
 
- .hljs {
+.hljs {
   display: block;
   overflow-x: auto;
-  /* padding: 0.5em;
-  background: #1E1E1E;
+  padding-bottom: 0.75em;
+  /* background: #1E1E1E;
   color: #DCDCDC; */
 }
 
@@ -851,14 +851,6 @@ unhide (via JS) if Web Share API is supported */
   * Author:  Jason Diamond <jason@diamond.name>
   * https://github.com/highlightjs/highlight.js/blob/master/src/styles/vs.css
   */
-
-  .hljs {
-    display: block;
-    overflow-x: auto;
-    /* padding: 0.5em;
-    background: white;
-    color: black; */
-  }
 
   .hljs-comment,
   .hljs-quote,
