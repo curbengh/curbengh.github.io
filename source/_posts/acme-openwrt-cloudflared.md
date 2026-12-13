@@ -2,7 +2,7 @@
 title: Obtain HTTPS/TLS certificate in OpenWRT using acme.sh and cloudflared
 excerpt: Avoid opening inbound port
 date: 2026-11-13
-updated: 2026-12-08
+updated: 2026-12-12
 tags:
   - openwrt
   - cloudflare
@@ -17,10 +17,10 @@ Opening up inbound port can be avoided by using a reverse tunnel such as Cloudfl
 Navigate to your domain zone, Security > [Security rules](https://dash.cloudflare.com/<account-id>/<domain-name>/security/security-rules) > Create rule > Custom rules.
 
 - Name: Restrict ACME path to Lets Encrypt
-- Conditions (AND):
-  - Hostname equals `custom.example.com`
-  - URI Path does not start with `/.well-known/acme-challenge/`
-  - User Agent does not equal `Mozilla/5.0 (compatible; Let's Encrypt validation server; +https://www.letsencrypt.org)`
+- Expression:
+  ```py
+  http.host eq "custom.example.com" and ((not starts_with(http.request.uri.path, "/.well-known/acme-challenge/")) or http.user_agent ne "Mozilla/5.0 (compatible; Let's Encrypt validation server; +https://www.letsencrypt.org)")
+  ```
 - Action: Block
 
 For the subdomain `custom.example.com`, the WAF rule only allows `custom.example.com/.well-known/acme-challenge/` to be accessed by Lets Encrypt user agent. Other paths (e.g. `custom.example.com/` or `custom.example.com/xxx`) will be blocked by the WAF. The subdomain will get vulnerability scans from bots as soon as the certificate is issued because those bots can track new domains/subdomains through [Certificate Transparency](https://en.wikipedia.org/wiki/Certificate_Transparency) logs. However, if the certificate is not being used for public web service, there's nothing to be scanned so it's optional to configure the WAF rule, but at least it gives some peace of mind in case an inbound port is mistakenly opened.
