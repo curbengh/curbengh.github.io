@@ -7,3 +7,5 @@ package-lock.json
 public/
 .deploy*/
 bun.lock*
+.wrangler/
+.cloudflare/
