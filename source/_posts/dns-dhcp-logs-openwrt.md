@@ -2,7 +2,7 @@
 title: Monitor traffic in OpenWRT using rsyslog
 excerpt: Store dnsmasq (DHCP & DNS) and NAT/conntrack logs using rsyslog then tie everything together
 date: 2026-07-30
-updated: 2026-11-05
+updated: 2026-12-13
 tags:
   - openwrt
 ---
@@ -103,7 +103,7 @@ Rotate the DNS and NAT log files daily with compression and keep it for 7 days.
 
 The above config is based on the OpenWRT [logging guide](https://openwrt.org/docs/guide-user/base-system/log.essentials#logrotate), but I removed `service log restart`. I noticed restarting that service may interrupt [dnsmasq logging](#enable-syslog-and-dnsmasq-logging). `copytruncate` option is necessary when there is no service restart.
 
-Copy NAT table every minute filtered to specific subnet/IP. Rotate logs close to midnight (of router timezone).
+Copy NAT table every minute filtered to specific subnet/IP. Rotate logs close to midnight (of router's timezone).
 
 Append these two lines.
 
@@ -140,6 +140,10 @@ Jul 30 01:23:46 OpenWrt dnsmasq[1]: 118 192.168.100.101/1431 reply example.com i
 ```plain /mnt/sda1/logs/conntrack
 ipv4     2 tcp      6 src=192.168.100.101 dst=104.20.23.154 sport=35058 dport=443 packets=3 bytes=123 src=104.20.23.154 dst=100.64.12.34 sport=443 dport=35058 packets=4 bytes=567 [HW_OFFLOAD] mark=0 zone=0 use=3
 ```
+
+### DHCP static lease
+
+DHCP static lease (Network > DHCP ("/admin/network/dhcp")) is recommended so that the untrusted devices always use the same IPs and no longer need to log DHCP responses to keep track of their dynamic IPs.
 
 ## Monitor outgoing connections
 
