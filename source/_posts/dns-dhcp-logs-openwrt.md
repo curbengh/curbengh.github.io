@@ -2,7 +2,7 @@
 title: Monitor traffic in OpenWRT using rsyslog
 excerpt: Store dnsmasq (DHCP & DNS) and NAT/conntrack logs using rsyslog then tie everything together
 date: 2026-07-30
-updated: 2026-12-13
+updated: 2026-12-15
 tags:
   - openwrt
 ---
@@ -143,13 +143,13 @@ ipv4     2 tcp      6 src=192.168.100.101 dst=104.20.23.154 sport=35058 dport=44
 
 ### DHCP static lease
 
-DHCP static lease (Network > DHCP ("/admin/network/dhcp")) is recommended so that the untrusted devices always use the same IPs and no longer need to log DHCP responses to keep track of their dynamic IPs.
+DHCP static lease (Network > DHCP ("/admin/network/dhcp")) is recommended so that the untrusted devices always use the same IPs and no longer need to log DHCP responses to keep track of their dynamic IPs. This will come in handy to track DNS queries of a specific device in the [next section](#list-a-record-queries-of-a-client-device).
 
 ## Monitor outgoing connections
 
 ### List A record queries of a client device
 
-List all queries of A record from 192.168.100.101 excluding query for local ("lan") hostnames. Adjust accordingly if you use other local domain, Network > DNS ("/admin/network/dns") > General tab > Local domain.
+List all queries of A record from 192.168.100.101 (or the assigned IP in the [static lease](#dhcp-static-lease)) excluding query for local ("lan") hostnames. Adjust accordingly if you use other local domain, Network > DNS ("/admin/network/dns") > General tab > Local domain.
 
 ```
 grep -P '192\.168\.100\.101/\d+ query\[A\]' dns | cut -d' ' -f9 | grep -F -v '.lan from' | sort -u
